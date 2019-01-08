@@ -1,11 +1,11 @@
-repo清单文件描述了项目工程的组织结构以及内部模块的依赖关系。
+repo清单描述了项目工程的组织结构以及内部模块的依赖关系。
 
   # 目录 
 - [XML文件结构](#xml文件结构)  
   - [default 元素](#default-元素) 
   - [project 元素](#project-元素) 
   - [module 元素 ](#module-元素) 
-- [本地Repo清单](#本地repo清单)  
+- [本地清单](#本地清单)  
 --------------------- 
  
 ## XML文件结构
@@ -118,9 +118,9 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 ```
 子元素 `name`属性: 取自module模块的name值。
 
-## 本地Repo清单
+## 本地清单
 
-可以将本地需要的一些模块添加到本地repo清单中，本地repo清单的文件名称固定为`repo-local.xml`，位于根项目目录下（`$root_project/repo-local.xml`）。在本地repo清单中只支持module元素和dependencies元素。比如：
+可以将本地需要的一些模块添加到本地清单中，本地清单的文件名称固定为`repo-local.xml`，位于根项目目录下（`$root_project/repo-local.xml`）。在本地清单中只支持module元素和dependencies元素。比如：
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
@@ -136,7 +136,7 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 </manifest>
 ```
 
-也可以在本地联调时使用本地repo清单，并配合`substitute` 使用。比如：
+也可以在本地联调时使用本地清单，并配合`substitute` 使用。比如：
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
