@@ -114,7 +114,7 @@ Attribute `name`: The value must match the element module name.
 
 ## Local Manifest
 
-Some modules that are needed locally can be added to the local repo list. The file name of the local manifest is fixed to `repo-local.xml` and under root project directory （`$root_project/repo-local.xml`）。Only the module element and the dependencies element are supported in the local manifest. e.g.
+Some modules that are needed locally can be added to the local repo list. The file name of the local manifest is fixed to `repo-local.xml` and under root project directory (`$root_project/repo-local.xml`)。Only the module element and the dependencies element are supported in the local manifest. e.g.
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
