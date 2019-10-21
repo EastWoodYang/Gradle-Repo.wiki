@@ -51,7 +51,7 @@ Attribute `push`: The Git “push” URL prefix for all modules and project whic
 
 ### Element project
 At most one  project element may be specified.
-The project element describes the remote Git repository URL of the root project and the local branch used. The root project must have the most basic project structure of the Gradle project and include repo.xml:
+The project element describes the remote Git repository URL of the root project. The root project must have the most basic project structure of the Gradle project and include repo.xml:
 ```
 .
 ├── build.gradle
