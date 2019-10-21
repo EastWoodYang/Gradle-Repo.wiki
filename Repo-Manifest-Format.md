@@ -18,12 +18,10 @@ The repo manifest file describes the organizational structure of the project and
                       module*)>
 
   <!ELEMENT default EMPTY>
-  <!ATTLIST default branch            CDATA #IMPLIED>
   <!ATTLIST default fetch             CDATA #IMPLIED>
   <!ATTLIST default push              CDATA #IMPLIED>
 
   <!ELEMENT project (include*)>
-  <!ATTLIST project branch            CDATA #IMPLIED>
   <!ATTLIST project origin            CDATA #IMPLIED>
 
   <!ELEMENT include EMPTY>
@@ -51,8 +49,6 @@ Attribute `fetch`: The Git URL prefix for all modules and project which use this
 
 Attribute `push`: The Git “push” URL prefix for all modules and project which use this push. Each module's origin  or project's origin is appended to this prefix to form the actual URL used to “git push” the project. This attribute is optional; if not specified then “git push” will use the same URL as the `fetch` attribute.
 
-Attribute `branch`: Name of a Git branch (e.g. `master`). Project or module elements lacking their own branch attribute will use this branch.
-
 ### Element project
 At most one  project element may be specified.
 The project element describes the remote Git repository URL of the root project and the local branch used. The root project must have the most basic project structure of the Gradle project and include repo.xml:
@@ -65,8 +61,6 @@ The project element describes the remote Git repository URL of the root project 
 NOTE: must apply gradle-repo plugin in build.gradle and settings.gradle.
 
 Attribute `origin`: The URL of the remote Git repository. the actual URL format: `${fetch}/${origin}.git`,  or the full URL.
-
-Attribute `branch`: The name of the Git branch. If not specified, the same branch as the default element is used.
     
 ##### Element module  
 One or more module elements may be specified.  
@@ -78,7 +72,7 @@ Attribute `local`: The path of the module relative to the root project. Cannot b
 
 Attribute `origin`: The URL of the remote Git repository. the actual URL format: `${fetch}/${origin}.git`,  or the full URL.
 
-Attribute `branch`: The name of the Git branch. If not specified, the same branch as the default element is used.
+Attribute `branch`: The name of the Git branch. If not specified, it is consistent with the project branch.
 
 Attribute `substitute`: Replaced dependency. More detail see [DependencySubstitutions:substitute](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.DependencySubstitutions.html#org.gradle.api.artifacts.DependencySubstitutions:substitute(org.gradle.api.artifacts.component.ComponentSelector)).
       
@@ -114,7 +108,7 @@ Attribute `name`: The value must match the element module name.
 
 ## Local Manifest
 
-Some modules that are needed locally can be added to the local repo list. The file name of the local manifest is fixed to `repo-local.xml` and under root project directory (`$root_project/repo-local.xml`)。Only the module element and the dependencies element are supported in the local manifest. e.g.
+Under root project directory (`$root_project/repo-local.xml`)。Only the module element and the dependencies element are supported in the local manifest. e.g.
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
@@ -126,17 +120,6 @@ Some modules that are needed locally can be added to the local repo list. The fi
     </module>
     
     <module name="xxx" origin="xxx.git" />  
-    
-</manifest>
-```
-
-You can also use the local manifest for local joint debugging, and with attribute`substitute` . 
-e.g.
-```
-<?xml version='1.0' encoding='UTF-8'?>  
-<manifest>
-    
-    <module name="xxx" origin="xxx.git" substitute="xxx:xxx:x.x.x" />  
     
 </manifest>
 ```
