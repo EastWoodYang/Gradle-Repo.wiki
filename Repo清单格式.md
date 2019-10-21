@@ -55,7 +55,7 @@ repo清单描述了项目工程的组织结构以及内部模块的依赖关系�
 
 最多指定一个project元素。
 
-project元素描述了根项目的远程Git仓库地址以及使用的本地分支。根项目必须要有Gradle项目最基本的项目结构，且包含`repo.xml`：
+project元素描述了根项目的远程Git仓库地址。根项目必须要有Gradle项目最基本的项目结构，且包含`repo.xml`：
 ```groovy
 .
 ├── build.gradle
@@ -126,16 +126,6 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
     </module>
     
     <module name="xxx" origin="xxx.git" />  
-    
-</manifest>
-```
-
-也可以配合`substitute` 使用。比如：
-```
-<?xml version='1.0' encoding='UTF-8'?>  
-<manifest>
-    
-    <module name="xxx" origin="xxx.git" substitute="xxx:xxx:x.x.x" />  
     
 </manifest>
 ```
