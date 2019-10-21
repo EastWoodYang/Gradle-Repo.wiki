@@ -18,12 +18,10 @@ repo清单描述了项目工程的组织结构以及内部模块的依赖关系�
                       module*)>
 
   <!ELEMENT default EMPTY>
-  <!ATTLIST default branch            CDATA #IMPLIED>
   <!ATTLIST default fetch             CDATA #IMPLIED>
   <!ATTLIST default push              CDATA #IMPLIED>
 
   <!ELEMENT project (include*)>
-  <!ATTLIST project branch            CDATA #IMPLIED>
   <!ATTLIST project origin            CDATA #IMPLIED>
 
   <!ELEMENT include EMPTY>
@@ -53,8 +51,6 @@ repo清单描述了项目工程的组织结构以及内部模块的依赖关系�
 
  `push` 属性: Git “push” URL的前缀，它将与project元素或module元素的origin拼接成用于“git push”项目的实际URL地址。该属性为可选项; 如果未指定，则“git push”将使用与fetch属性相同的URL。
 
-`branch` 属性 : Git 分支的名称 (e.g. `master`)。当project元素和module元素没有指定branch时，则使用该属性相同的branch。
-
 ### project 元素 
 
 最多指定一个project元素。
@@ -70,8 +66,6 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 
 
 `origin` 属性: 远程Git仓库的URL。URL可采用相对地址的方式与default元素拼接成实际URL地址（e.g. `${fetch}/${origin}.git`），也可直接配置完整的URL。
-
-`branch` 属性: Git 分支的名称。如果未指定，则使用与default元素相同的branch。
     
 ### module 元素 
 可以指定一个或多个module元素。
@@ -85,7 +79,7 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 
 `origin` 属性: 远程Git仓库的URL。URL可采用相对地址的方式与default元素拼接成实际URL地址（e.g. `${fetch}/${origin}.git`），也可直接配置完整的URL。
 
-`branch` 属性: Git 分支的名称。如果未指定，则使用与default元素相同的branch。
+`branch` 属性: Git 分支的名称。如果未指定，则与project分支保持一致。
 
 `substitute` 属性: 被替换的依赖。具体查看 [DependencySubstitutions:substitute](https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.DependencySubstitutions.html#org.gradle.api.artifacts.DependencySubstitutions:substitute(org.gradle.api.artifacts.component.ComponentSelector))
       
@@ -118,9 +112,9 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 ```
 子元素 `name`属性: 取自module模块的name值。
 
-## 本地清单
+## repo-local.xml
 
-可以将本地需要的一些模块添加到本地清单中，本地清单的文件名称固定为`repo-local.xml`，位于根项目目录下（`$root_project/repo-local.xml`）。在本地清单中只支持module元素和dependencies元素。比如：
+位于根项目目录下（`$root_project/repo-local.xml`）。在本地清单中只支持module元素和dependencies元素。比如：
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
@@ -136,7 +130,7 @@ project元素描述了根项目的远程Git仓库地址以及使用的本地分�
 </manifest>
 ```
 
-也可以在本地联调时使用本地清单，并配合`substitute` 使用。比如：
+也可以配合`substitute` 使用。比如：
 ```
 <?xml version='1.0' encoding='UTF-8'?>  
 <manifest>
