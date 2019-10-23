@@ -5,7 +5,7 @@ The repo manifest file describes the organizational structure of the project and
   - [Element default](#element-default) 
   - [Element project](#element-project) 
   - [Element module](#element-module) 
-- [repo-local.xml](#repo-local.xml)  
+- [repo-local.xml](#repo-localxml)  
 --------------------- 
  
 ## XML File Format
