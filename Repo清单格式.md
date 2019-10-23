@@ -5,7 +5,7 @@ repo清单描述了项目工程的组织结构以及内部模块的依赖关系�
   - [default 元素](#default-元素) 
   - [project 元素](#project-元素) 
   - [module 元素 ](#module-元素) 
-- [本地清单](#本地清单)  
+- [repo-local.xml](#repo-local.xml)  
 --------------------- 
  
 ## XML文件结构
