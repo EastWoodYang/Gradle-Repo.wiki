@@ -5,7 +5,7 @@ The repo manifest file describes the organizational structure of the project and
   - [Element default](#element-default) 
   - [Element project](#element-project) 
   - [Element module](#element-module) 
-- [Local Manifest](#local-manifest)  
+- [repo-local.xml](#repo-local.xml)  
 --------------------- 
  
 ## XML File Format
@@ -106,7 +106,7 @@ e.g.
 ```  
 Attribute `name`: The value must match the element module name.
 
-## Local Manifest
+## repo-local.xml
 
 Under root project directory (`$root_project/repo-local.xml`)。Only the module element and the dependencies element are supported in the local manifest. e.g.
 ```
